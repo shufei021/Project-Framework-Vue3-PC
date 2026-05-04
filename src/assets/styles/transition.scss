@@ -1,0 +1,146 @@
+@use './variables.scss' as *;
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity $transition-duration $transition-ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-left-enter-active,
+.slide-left-leave-active {
+  transition: all $transition-duration $transition-ease;
+}
+
+.slide-left-enter-from {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.slide-left-leave-to {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.slide-right-enter-active,
+.slide-right-leave-active {
+  transition: all $transition-duration $transition-ease;
+}
+
+.slide-right-enter-from {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.slide-right-leave-to {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.slide-up-enter-active,
+.slide-up-leave-active {
+  transition: all $transition-duration $transition-ease;
+}
+
+.slide-up-enter-from {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.slide-up-leave-to {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.zoom-enter-active,
+.zoom-leave-active {
+  transition: all $transition-duration $transition-ease;
+}
+
+.zoom-enter-from,
+.zoom-leave-to {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.bounce-enter-active {
+  animation: bounce-in 0.5s;
+}
+
+.bounce-leave-active {
+  animation: bounce-in 0.3s reverse;
+}
+
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sidebar-transition-enter-active,
+.sidebar-transition-leave-active {
+  transition: transform $transition-duration $transition-ease;
+}
+
+.sidebar-transition-enter-from,
+.sidebar-transition-leave-to {
+  transform: translateX(-100%);
+}
+
+.modal-enter-active,
+.modal-leave-active {
+  transition: opacity $transition-duration $transition-ease;
+}
+
+.modal-enter-from,
+.modal-leave-to {
+  opacity: 0;
+}
+
+.modal-content-enter-active,
+.modal-content-leave-active {
+  transition: all $transition-duration $transition-ease;
+}
+
+.modal-content-enter-from {
+  opacity: 0;
+  transform: translateY(-20px) scale(0.95);
+}
+
+.modal-content-leave-to {
+  opacity: 0;
+  transform: translateY(-20px) scale(0.95);
+}
+
+.dropdown-enter-active,
+.dropdown-leave-active {
+  transition: all 0.2s $transition-ease;
+}
+
+.dropdown-enter-from,
+.dropdown-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.tooltip-enter-active,
+.tooltip-leave-active {
+  transition: all 0.2s $transition-ease;
+}
+
+.tooltip-enter-from,
+.tooltip-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}

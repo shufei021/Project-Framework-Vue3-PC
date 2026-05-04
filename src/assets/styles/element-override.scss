@@ -1,0 +1,262 @@
+@use './variables.scss' as *;
+
+:root {
+  --el-color-primary: #{$primary-color};
+  --el-color-success: #{$success-color};
+  --el-color-warning: #{$warning-color};
+  --el-color-danger: #{$danger-color};
+  --el-color-info: #{$info-color};
+  
+  --el-text-color-primary: #{$text-color-primary};
+  --el-text-color-regular: #{$text-color-regular};
+  --el-text-color-secondary: #{$text-color-secondary};
+  --el-text-color-placeholder: #{$text-color-placeholder};
+  
+  --el-bg-color: #{$content-bg-color};
+  --el-bg-color-page: #{$content-bg-color};
+  --el-bg-color-overlay: #{$content-bg-color};
+  
+  --el-border-color: #{$border-color};
+  --el-border-color-light: #{$border-color};
+  --el-border-color-lighter: #{$border-color};
+  
+  --el-shadow-sm: #{$shadow-sm};
+  --el-shadow-md: #{$shadow-md};
+  --el-shadow-lg: #{$shadow-lg};
+  
+  --el-font-size-xs: #{$font-size-xs};
+  --el-font-size-sm: #{$font-size-sm};
+  --el-font-size-base: #{$font-size-base};
+  --el-font-size-lg: #{$font-size-lg};
+  
+  --el-radius-sm: #{$border-radius-sm};
+  --el-radius-md: #{$border-radius-md};
+  --el-radius-lg: #{$border-radius-lg};
+  --el-radius-round: 20px;
+}
+
+.el-card {
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-sm;
+  border: 1px solid $border-color;
+  
+  .el-card__header {
+    padding: $spacing-lg;
+    border-bottom: 1px solid $border-color;
+    background: $card-bg-color;
+    
+    &:not(:last-child) {
+      padding-bottom: $spacing-md;
+    }
+  }
+  
+  .el-card__body {
+    padding: $spacing-lg;
+  }
+}
+
+.el-table {
+  --el-table-header-text-color: $text-color-primary;
+  --el-table-row-hover-bg-color: rgba($primary-color, 0.05);
+  
+  .el-table__header-wrapper {
+    .el-table__header {
+      background: #fafafa;
+    }
+  }
+  
+  .el-table__body-wrapper {
+    .el-table__row {
+      &.el-table__row--striped {
+        background: #fafafa;
+      }
+    }
+  }
+}
+
+.el-button {
+  border-radius: $border-radius-md;
+  font-weight: 500;
+  
+  &.el-button--primary {
+    background: $primary-color;
+    border-color: $primary-color;
+    
+    &:hover {
+      background: #54a8ff;
+      border-color: #54a8ff;
+    }
+  }
+  
+  &.el-button--success {
+    background: $success-color;
+    border-color: $success-color;
+  }
+  
+  &.el-button--warning {
+    background: $warning-color;
+    border-color: $warning-color;
+  }
+  
+  &.el-button--danger {
+    background: $danger-color;
+    border-color: $danger-color;
+  }
+}
+
+.el-input {
+  --el-input-bg-color: #fff;
+  --el-input-border-color: $border-color;
+  --el-input-focus-border-color: $primary-color;
+  
+  .el-input__wrapper {
+    border-radius: $border-radius-md;
+    box-shadow: none;
+  }
+}
+
+.el-select {
+  .el-select__wrapper {
+    border-radius: $border-radius-md;
+  }
+}
+
+.el-pagination {
+  --el-pagination-button-bg-color: #fff;
+  --el-pagination-button-border-color: $border-color;
+  --el-pagination-button-active-bg-color: $primary-color;
+  --el-pagination-button-active-text-color: #fff;
+  
+  .el-pagination__total {
+    color: $text-color-secondary;
+  }
+}
+
+.el-tag {
+  border-radius: $border-radius-sm;
+  
+  &.el-tag--success {
+    background: rgba($success-color, 0.1);
+    color: $success-color;
+    border-color: rgba($success-color, 0.2);
+  }
+  
+  &.el-tag--warning {
+    background: rgba($warning-color, 0.1);
+    color: $warning-color;
+    border-color: rgba($warning-color, 0.2);
+  }
+  
+  &.el-tag--danger {
+    background: rgba($danger-color, 0.1);
+    color: $danger-color;
+    border-color: rgba($danger-color, 0.2);
+  }
+  
+  &.el-tag--info {
+    background: rgba($info-color, 0.1);
+    color: $info-color;
+    border-color: rgba($info-color, 0.2);
+  }
+}
+
+.el-progress {
+  .el-progress__bar {
+    border-radius: $border-radius-sm;
+  }
+  
+  .el-progress__text {
+    color: $text-color-regular;
+    font-size: $font-size-sm;
+  }
+}
+
+.el-timeline {
+  .el-timeline-item__node {
+    background: $primary-color;
+    
+    &.el-timeline-item__node--success {
+      background: $success-color;
+    }
+    
+    &.el-timeline-item__node--warning {
+      background: $warning-color;
+    }
+    
+    &.el-timeline-item__node--danger {
+      background: $danger-color;
+    }
+    
+    &.el-timeline-item__node--info {
+      background: $info-color;
+    }
+  }
+  
+  .el-timeline-item__tail {
+    background: $border-color;
+  }
+}
+
+.el-dropdown-menu {
+  border-radius: $border-radius-md;
+  box-shadow: $shadow-md;
+}
+
+.el-modal {
+  .el-modal__header {
+    padding: $spacing-lg;
+    border-bottom: 1px solid $border-color;
+  }
+  
+  .el-modal__body {
+    padding: $spacing-lg;
+  }
+  
+  .el-modal__footer {
+    padding: $spacing-lg;
+    border-top: 1px solid $border-color;
+  }
+}
+
+.el-message-box {
+  .el-message-box__header {
+    padding: $spacing-lg;
+    border-bottom: 1px solid $border-color;
+  }
+  
+  .el-message-box__content {
+    padding: $spacing-lg;
+  }
+  
+  .el-message-box__footer {
+    padding: $spacing-lg;
+    border-top: 1px solid $border-color;
+  }
+}
+
+.el-menu {
+  border-right: none;
+  
+  &.el-menu--vertical {
+    background: transparent;
+  }
+}
+
+.el-sub-menu {
+  .el-sub-menu__title {
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+  }
+}
+
+.el-menu-item {
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  
+  &.is-active {
+    background: rgba($primary-color, 0.2);
+    color: $primary-color;
+  }
+}
