@@ -6,6 +6,7 @@ import AppIcon from '@/components/AppIcon/index.vue'
 const props = defineProps<{
   item: RouteRecordRaw
   basePath: string
+  level?: number
 }>()
 
 function visibleChildren(item: RouteRecordRaw) {
@@ -29,23 +30,32 @@ function menuIndex(parentPath: string, child: RouteRecordRaw) {
   return resolvePath(parentPath, child.path)
 }
 
+function showSidebarIcon(route: RouteRecordRaw, level: number) {
+  if (typeof route.meta?.sidebarIcon === 'boolean') {
+    return route.meta.sidebarIcon
+  }
+
+  return level === 1
+}
+
 const children = visibleChildren(props.item)
+const currentLevel = props.level ?? 1
 </script>
 
 <template>
   <el-menu-item v-if="children.length === 0" :index="basePath">
-    <el-icon><AppIcon :name="item.meta?.icon" /></el-icon>
+    <el-icon v-if="showSidebarIcon(item, currentLevel)"><AppIcon :name="item.meta?.icon" /></el-icon>
     <template #title>{{ item.meta?.title }}</template>
   </el-menu-item>
 
   <el-menu-item v-else-if="children.length === 1 && !item.meta?.alwaysShow" :index="menuIndex(basePath, children[0])">
-    <el-icon><AppIcon :name="children[0].meta?.icon || item.meta?.icon" /></el-icon>
+    <el-icon v-if="showSidebarIcon(children[0], currentLevel)"><AppIcon :name="children[0].meta?.icon || item.meta?.icon" /></el-icon>
     <template #title>{{ children[0].meta?.title }}</template>
   </el-menu-item>
 
   <el-sub-menu v-else :index="basePath">
     <template #title>
-      <el-icon><AppIcon :name="item.meta?.icon" /></el-icon>
+      <el-icon v-if="showSidebarIcon(item, currentLevel)"><AppIcon :name="item.meta?.icon" /></el-icon>
       <span>{{ item.meta?.title }}</span>
     </template>
 
@@ -54,6 +64,7 @@ const children = visibleChildren(props.item)
       :key="child.path"
       :item="child"
       :base-path="menuIndex(basePath, child)"
+      :level="currentLevel + 1"
     />
   </el-sub-menu>
 </template>

@@ -674,41 +674,6 @@ button {
   max-width: 720px;
 }
 
-.login-page {
-  align-items: center;
-  background:
-    linear-gradient(135deg, rgb(37 99 235 / 92%), rgb(15 23 42 / 92%)),
-    #111827;
-  display: flex;
-  min-height: 100vh;
-  padding: 24px;
-}
-
-.login-panel {
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 24px 80px rgb(15 23 42 / 28%);
-  margin: 0 auto;
-  max-width: 420px;
-  padding: 34px;
-  width: 100%;
-}
-
-.login-panel h1 {
-  font-size: 24px;
-  line-height: 1.25;
-  margin: 0 0 8px;
-}
-
-.login-panel p {
-  color: #6b7280;
-  margin: 0 0 28px;
-}
-
-.login-button {
-  width: 100%;
-}
-
 .not-found {
   align-items: center;
   display: flex;
@@ -756,9 +721,5 @@ button {
 
   .metric-grid {
     grid-template-columns: 1fr;
-  }
-
-  .login-panel {
-    padding: 24px;
   }
 }

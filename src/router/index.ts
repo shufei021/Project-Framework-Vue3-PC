@@ -13,6 +13,7 @@ declare module 'vue-router' {
     hidden?: boolean
     alwaysShow?: boolean
     externalLink?: string
+    sidebarIcon?: boolean
   }
 }
 
